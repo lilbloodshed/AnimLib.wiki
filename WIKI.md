@@ -13,7 +13,7 @@
 
 ---
 
-## Get Started
+# Get Started
 
 ```java
 public class ExampleScreen extends Screen {
@@ -74,37 +74,13 @@ Available parameters:
 `pingPong()` - Movement from the beginning to the end and back  
 `easing(...)` - Custom smoothness function  
 
-# Animation modes
+## Animation modes
 `ONCE` - the value goes from from to and stops   
 `LOOP` - after reaching the time, it returns to the beginning  
 `PING_PONG` - the value moves from from to to, then back to from  
 After `ONCE` is completed, the animation is removed from `ScreenAnimator`. Cyclic animations remain active as long as the screen exists or until its animator is cleared!
 
-# Easing / smoothness curves
-
-`linear()` - uniform movement  
-`easeIn()` / `cubicIn()` - slow start, quick finish  
-`easeOut()` / `cubicOut()` - quick start, soft stop  
-`easeInOut()` - smooth start and smooth stop  
-`sineIn()` - soft start on a sine curve  
-`sineOut()` - soft finish on a sine curve  
-`sineInOut()` - sine smoothness on both sides  
-`quadIn()` / `quadOut()` / `quadInOut()` - quadratic curve, softer than cubic  
-`backIn()` - slightly pulls back before starting  
-`backOut()` - slightly overshoots the target and returns  
-`elasticOut()` - bouncy approach to the target  
-`bounceIn()` / `bounceOut()` - simulates a bounce  
-
-<img src="http://gamua.com/img/blog/2010/sparrow-transitions.png" width="450">
-
-The names are slightly different, but the essence is clear...
-In addition, you can delegate your function:
-```java
-.easing(progress -> progress * progress * progress)
-```
-The input and return values of the function represent progress from 0 to 1.
-
-# Synchronized animations
+## Synchronized animations
 
 Starting with version 1.0.3, a new function is introduced that allows you to change an indefinite number of variables simultaneously. This is well‑suited for simultaneously changing the X and Y coordinates of an object’s position.
 
@@ -127,7 +103,7 @@ protected void init() {
 }
 ```
 
-# AnimationHandle
+## AnimationHandle
 
 Thanks to `AnimationHandle`, you can interact with animations more actively. It allows you to pause, cancel, or reset the animation. In addition, it can return `boolean` by reading the animation states.
 
@@ -190,7 +166,7 @@ AnimationHandle functions:
 `isFinished()` - checks if the animation is finished  
 `isCancelled()` - checks if the animation has been cancelled
 
-# Sequence
+## Sequence
 
 A function that will allow you to start the next animation only after the previous one has finished.
 
@@ -218,7 +194,7 @@ AnimLib.sequence(this)
 
 Inside `.then(...)`, you don’t need to write `.start()`: the library automatically starts the step at the right moment.
 
-# Stagger
+## Stagger
 
 The function allows you to sequentially run animations with a certain delay for each object.  
 Example: each button starts moving 0.08 seconds later than the previous one.
@@ -253,6 +229,33 @@ AnimLib.stagger(this, buttons, 0.08f)
                         Math.round(values[1])
                 ))
         );
+```
+
+---
+
+# Easing / smoothness curves
+
+`linear()` - uniform movement  
+`easeIn()` / `cubicIn()` - slow start, quick finish  
+`easeOut()` / `cubicOut()` - quick start, soft stop  
+`easeInOut()` - smooth start and smooth stop  
+`sineIn()` - soft start on a sine curve  
+`sineOut()` - soft finish on a sine curve  
+`sineInOut()` - sine smoothness on both sides  
+`quadIn()` / `quadOut()` / `quadInOut()` - quadratic curve, softer than cubic  
+`backIn()` - slightly pulls back before starting  
+`backOut()` - slightly overshoots the target and returns  
+`elasticOut()` - bouncy approach to the target  
+`bounceIn()` / `bounceOut()` - simulates a bounce  
+
+<img src="http://gamua.com/img/blog/2010/sparrow-transitions.png" width="450">
+
+The names are slightly different, but the essence is clear...
+In addition, you can delegate your function:
+```java
+.easing(progress -> progress * progress * progress)
+```
+The input and return values of the function represent progress from 0 to 1.
 ```
 
 ---
@@ -324,33 +327,7 @@ public class TestScreen extends Screen {
 }
 ```
 
-# Texture animation
-
-`AnimLib.blit(...)` applies the same spatial effects to the texture: offset, scale, rotation, and transparency.
-
-```java
-@Override
-public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-    AnimLib.update(this);
-    
-    AnimLib.blit(graphics, texture, x, y, width, height, effects);
-    
-    AnimLib.blit(
-            graphics,
-            MY_TEXTURE,
-            20, 20,
-            32, 32,
-            AnimEffects.scalePulse(0.9f, 1.1f, 1f, 0f)
-    );
-    // the second one is intended for rendering part of the texture from the atlas
-
-    super.render(graphics, mouseX, mouseY, partialTick);
-}
-```
-
----
-
-# Creating your own AnimEffect
+## Creating your own AnimEffect
 
 ```java
 public final class SwingOffsetEffect implements AnimEffect {
@@ -399,5 +376,28 @@ public class CustomEffectScreen extends Screen {
 
         super.render(graphics, mouseX, mouseY, partialTick);
     }
+}
+
+# Texture animation
+
+`AnimLib.blit(...)` applies the same spatial effects to the texture: offset, scale, rotation, and transparency.
+
+```java
+@Override
+public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    AnimLib.update(this);
+    
+    AnimLib.blit(graphics, texture, x, y, width, height, effects);
+    
+    AnimLib.blit(
+            graphics,
+            MY_TEXTURE,
+            20, 20,
+            32, 32,
+            AnimEffects.scalePulse(0.9f, 1.1f, 1f, 0f)
+    );
+    // the second one is intended for rendering part of the texture from the atlas
+
+    super.render(graphics, mouseX, mouseY, partialTick);
 }
 ```
